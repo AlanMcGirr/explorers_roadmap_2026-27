@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorers Y2 Roadmap</title>
+<!-- ============================================================= -->
+<!-- CONFIG: paste your published Google Sheet CSV URL below.       -->
+<!-- File → Share → Publish to web → (tab) → CSV → Publish.         -->
+<!-- Leave empty ("") to run on the built-in fallback data.         -->
+<!-- ============================================================= -->
+<script>window.ROADMAP_SHEET_URL = "";</script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  ::-webkit-scrollbar { height: 10px; width: 10px; }
+  ::-webkit-scrollbar-thumb { background: #cfc7b8; border-radius: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+</style>
+</helmet>
+
+<div style="min-height:100vh; background:#F4F1EA; color:#23201B; font-family:'IBM Plex Sans',sans-serif; padding:26px 30px 60px; -webkit-font-smoothing:antialiased;">
+
+  <!-- HEADER -->
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; border-bottom:1.5px solid #23201B; padding-bottom:16px; margin-bottom:18px;">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.18em; color:#8A6D3B; margin-bottom:8px;">THE EXPLORERS PROGRAMME · AUTOMATION &amp; AI ROADMAP</div>
+      <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:33px; line-height:1.02; letter-spacing:-0.02em;">Platform &amp; Data Architecture for Scale</div>
+      <div style="font-size:13.5px; color:#6B655B; margin-top:8px;">Jul 2026 – Aug 2027 &nbsp;·&nbsp; 650 → 1,600 students &nbsp;·&nbsp; 15 schools &nbsp;·&nbsp; software &amp; platform layer &nbsp;·&nbsp; prepared for Khalifa University review</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; color:#8A857A; margin-bottom:6px;">CURRENT VIEW</div>
+      <div style="{{ viewBadgeStyle }}">{{ viewLabel }}</div>
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#8A857A; margin-top:8px;">Updated 03 Jul 2026 · v2</div>
+      <div style="{{ dataSourceStyle }}">{{ dataSourceLabel }}</div>
+    </div>
+  </div>
+
+  <!-- BANNER -->
+  <div style="{{ bannerStyle }}">
+    <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; color:{{ bannerAccent }}; margin-bottom:4px;">{{ bannerKicker }}</div>
+    <div style="font-size:13px; line-height:1.5; color:#3a352d;">{{ bannerBody }}</div>
+  </div>
+
+  <!-- CONTROLS -->
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:14px;">
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#8A857A; margin-right:2px;">WORKSTREAMS</span>
+      <sc-for list="{{ teamChips }}" as="chip" hint-placeholder-count="7">
+        <button style="{{ chip.style }}" onClick="{{ chip.onClick }}">
+          <span style="{{ chip.dotStyle }}"></span>{{ chip.name }}
+        </button>
+      </sc-for>
+    </div>
+    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+      <sc-for list="{{ statusLegend }}" as="st" hint-placeholder-count="6">
+        <span style="display:inline-flex; align-items:center; gap:6px; font-size:11px; color:#6B655B;">
+          <span style="{{ st.dotStyle }}"></span>{{ st.label }}
+        </span>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- TIMELINE CHART -->
+  <div style="border:1px solid #DED7C8; border-radius:12px; background:#FBF9F4; overflow:hidden;">
+    <div style="overflow-x:auto;">
+      <div style="min-width:1500px;">
+
+        <div style="display:grid; grid-template-columns:262px 1fr; border-bottom:1.5px solid #E4DDCE;">
+          <div style="padding:12px 14px; border-right:1.5px solid #E4DDCE; display:flex; align-items:flex-end;">
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.12em; color:#8A857A;">WORKSTREAM · OWNER</span>
+          </div>
+          <div style="position:relative;">
+            <div style="position:relative; height:30px; margin:8px 0 4px;">
+              <sc-for list="{{ phases }}" as="ph" hint-placeholder-count="3">
+                <div style="{{ ph.style }}">
+                  <span style="font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:10.5px; letter-spacing:0.06em;">{{ ph.label }}</span>
+                  <span style="font-size:9.5px; opacity:0.8; margin-left:6px;">{{ ph.sub }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="display:flex; height:24px; align-items:center;">
+              <sc-for list="{{ months }}" as="m" hint-placeholder-count="13">
+                <div style="flex:1 1 0; text-align:center; font-family:'IBM Plex Mono',monospace; font-size:10px; color:#6B655B; border-left:1px solid #EDE7DA;">{{ m.label }}</div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <sc-for list="{{ lanes }}" as="lane" hint-placeholder-count="7">
+          <div style="{{ lane.rowStyle }}">
+            <div style="padding:12px 14px; border-right:1.5px solid #E4DDCE; display:flex; flex-direction:column; justify-content:center; gap:3px;">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span style="{{ lane.dotStyle }}"></span>
+                <span style="font-family:'Archivo',sans-serif; font-weight:700; font-size:12.5px; line-height:1.15;">{{ lane.name }}</span>
+                <sc-if value="{{ lane.isCrit }}" hint-placeholder-val="{{ false }}">
+                  <span style="font-family:'IBM Plex Mono',monospace; font-size:8.5px; letter-spacing:0.08em; color:#fff; background:#B0492B; padding:2px 6px; border-radius:10px;">CRITICAL PATH</span>
+                </sc-if>
+              </div>
+              <sc-if value="{{ showOwners }}" hint-placeholder-val="{{ true }}">
+                <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#8A857A; padding-left:16px; line-height:1.3;">{{ lane.owner }}</span>
+              </sc-if>
+            </div>
+            <div style="{{ lane.plotStyle }}">
+              <sc-for list="{{ lane.items }}" as="it" hint-placeholder-count="4">
+                <sc-if value="{{ it.isBar }}" hint-placeholder-val="{{ true }}">
+                  <div style="{{ it.box }}" onClick="{{ it.onClick }}">
+                    <span style="{{ it.dotStyle }}"></span>
+                    <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">{{ it.name }}</span>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ it.isGate }}" hint-placeholder-val="{{ true }}">
+                  <div style="{{ it.box }}" onClick="{{ it.onClick }}">
+                    <span style="{{ it.diamondStyle }}"></span>
+                    <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#4a453c; white-space:nowrap; font-weight:500;">{{ it.short }}</span>
+                  </div>
+                </sc-if>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
+
+      </div>
+    </div>
+  </div>
+  <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#A19A8C; margin-top:8px;">Click any bar or milestone for owners, dependencies &amp; status. Toggle workstreams above.</div>
+
+  <!-- CRITICAL PATH + HOSTING -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:30px; align-items:stretch;">
+
+    <!-- Critical path hero -->
+    <div style="border:1.5px solid #B0492B; border-radius:14px; background:#FBF9F4; overflow:hidden; display:flex; flex-direction:column;">
+      <div style="background:#FBF1EC; padding:16px 20px; border-bottom:1px solid #EAC9BC;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; color:#B0492B; margin-bottom:6px;">◆ CRITICAL PATH</div>
+        <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:19px; letter-spacing:-0.01em; line-height:1.1;">The Endstar data interface &amp; data contract</div>
+      </div>
+      <div style="padding:18px 20px; flex:1; display:flex; flex-direction:column;">
+        <div style="font-size:12.5px; color:#4a453c; line-height:1.5; margin-bottom:14px;">The private interface that carries data from Endstar into the platform, plus the contract that fixes what it emits. Every downstream component builds against it, and it carries the nearest external deadline.</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#8A857A; margin-bottom:8px;">EVERYTHING DOWNSTREAM DEPENDS ON IT</div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px;">
+          <sc-for list="{{ critDeps }}" as="d" hint-placeholder-count="5">
+            <span style="border:1px solid #E2DBCC; background:#fff; border-radius:16px; padding:4px 10px; font-size:11px; color:#3a352d;">{{ d.t }}</span>
+          </sc-for>
+        </div>
+        <div style="margin-top:auto; border-top:1px dashed #E2DBCC; padding-top:12px; display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#4a453c;">
+          <span><span style="color:#8A857A;">OWNER</span> Robbie Grigg · Ahmed Moorsy</span>
+          <span><span style="color:#8A857A;">GATE</span> Aug 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hosting / residency -->
+    <div style="border:1.5px solid #3E7A55; border-radius:14px; background:#FBF9F4; overflow:hidden; display:flex; flex-direction:column;">
+      <div style="background:#EEF4EF; padding:16px 20px; border-bottom:1px solid #CFE0D4;">
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; color:#3E7A55; margin-bottom:6px;">✓ SETTLED · UAE DATA RESIDENCY</div>
+        <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:19px; letter-spacing:-0.01em; line-height:1.1;">All Explorers data held in-country</div>
+      </div>
+      <div style="padding:18px 20px; flex:1; display:flex; flex-direction:column;">
+        <div style="font-size:12.5px; color:#4a453c; line-height:1.5; margin-bottom:14px;">{{ hostingSub }}</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#8A857A; margin-bottom:8px;">IN-COUNTRY HOSTING OPTIONS UNDER REVIEW</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <sc-for list="{{ providers }}" as="p" hint-placeholder-count="3">
+            <div style="border:1px solid #E2DBCC; background:#fff; border-radius:9px; padding:10px 12px;">
+              <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:13px; margin-bottom:2px;">{{ p.name }}</div>
+              <div style="font-size:11px; color:#6B655B; line-height:1.4;">{{ p.note }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:auto; border-top:1px dashed #E2DBCC; padding-top:12px; margin-top:14px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#4a453c;">
+          <span style="color:#8A857A;">OPEN</span> provider selection · data-protection sign-off &nbsp;—&nbsp; <span style="color:#8A857A;">OWNER</span> Ahmed · Marwa
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUNDER ASKS -->
+  <div style="margin-top:30px;">
+    <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; margin-bottom:4px; letter-spacing:-0.01em;">Automated data-collection architecture — the three requirements</div>
+    <div style="font-size:12px; color:#6B655B; margin-bottom:14px;">Directly answering the KU review request. Richest data captured automatically · structured for machine analysis by default · both entry and reporting through natural language.</div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
+      <sc-for list="{{ funderAsks }}" as="f" hint-placeholder-count="3">
+        <div style="border:1px solid #DED7C8; border-top:3px solid {{ accent }}; border-radius:11px; background:#FBF9F4; padding:16px 17px;">
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.08em; color:#8A857A; margin-bottom:8px;">{{ f.tag }}</div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:14.5px; line-height:1.2; margin-bottom:9px;">{{ f.name }}</div>
+          <div style="font-size:12px; color:#4a453c; line-height:1.5; margin-bottom:11px;">{{ f.body }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#4a453c; border-top:1px solid #EDE7DA; padding-top:9px;">{{ f.status }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- KEY GATES -->
+  <div style="margin-top:30px;">
+    <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; margin-bottom:12px; letter-spacing:-0.01em;">Phase gates</div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:14px;">
+      <sc-for list="{{ keyGates }}" as="g" hint-placeholder-count="4">
+        <div style="border:1px solid #DED7C8; border-top:3px solid {{ g.color }}; border-radius:10px; background:#FBF9F4; padding:14px 15px;">
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.08em; color:#8A857A; margin-bottom:8px;">{{ g.when }}</div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:14px; line-height:1.2; margin-bottom:10px;">{{ g.name }}</div>
+          <div style="font-size:11.5px; color:#6B655B; line-height:1.45; margin-bottom:10px;">{{ g.note }}</div>
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:#4a453c;">▸ {{ g.owner }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- MEASUREMENT MODEL -->
+  <div style="margin-top:30px;">
+    <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; margin-bottom:4px; letter-spacing:-0.01em;">Measurement model — usage and proficiency held apart</div>
+    <div style="font-size:12px; color:#6B655B; margin-bottom:14px;">A student can use AI heavily without becoming more literate, and vice versa. The architecture measures both and does not conflate them.</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px;">
+      <sc-for list="{{ measures }}" as="m" hint-placeholder-count="3">
+        <div style="{{ m.cardStyle }}">
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.08em; color:{{ m.accent }}; margin-bottom:8px;">{{ m.tag }}</div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:15px; margin-bottom:8px;">{{ m.name }}</div>
+          <div style="font-size:12px; color:#4a453c; line-height:1.5;">{{ m.body }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- KU SUPPORT -->
+  <div style="margin-top:30px; border:1.5px solid #7A5CA6; border-radius:14px; background:#FBF9F4; overflow:hidden;">
+    <div style="background:#F1ECF6; padding:16px 22px; border-bottom:1px solid #E1D6EC;">
+      <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.14em; color:#7A5CA6; margin-bottom:6px;">◆ WHERE KHALIFA UNIVERSITY &amp; KUEC CAN SUPPORT</div>
+      <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:18px; letter-spacing:-0.01em;">The roadmap is deliverable by Endless — five areas would strengthen and de-risk it</div>
+    </div>
+    <div style="padding:18px 22px; display:grid; grid-template-columns:repeat(5,1fr); gap:14px;">
+      <sc-for list="{{ kuSupport }}" as="k" hint-placeholder-count="5">
+        <div>
+          <div style="width:26px; height:26px; border-radius:7px; background:#EDE4F5; color:#7A5CA6; font-family:'Archivo',sans-serif; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">{{ k.n }}</div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:13px; line-height:1.2; margin-bottom:7px;">{{ k.name }}</div>
+          <div style="font-size:11.5px; color:#6B655B; line-height:1.45;">{{ k.body }}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <!-- DRAWER -->
+  <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; background:rgba(35,32,27,0.32); z-index:40;" onClick="{{ closeDrawer }}"></div>
+    <div style="position:fixed; top:0; right:0; bottom:0; width:400px; max-width:92vw; background:#FBF9F4; z-index:41; box-shadow:-14px 0 40px rgba(0,0,0,0.16); overflow-y:auto; border-left:1px solid #DED7C8;">
+      <div style="padding:22px 24px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:16px;">
+          <div style="{{ selected.statusPill }}">{{ selected.statusLabel }}</div>
+          <button onClick="{{ closeDrawer }}" style="border:none; background:none; font-size:22px; line-height:1; cursor:pointer; color:#8A857A;">×</button>
+        </div>
+        <div style="font-family:'Archivo',sans-serif; font-weight:700; font-size:19px; line-height:1.2; letter-spacing:-0.01em; margin-bottom:6px;">{{ selected.name }}</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#7A5CA6; margin-bottom:2px;">{{ selected.laneName }}</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A857A; margin-bottom:18px;">{{ selected.dateLabel }} &nbsp;·&nbsp; {{ selected.phase }}</div>
+
+        <sc-if value="{{ selected.hasNote }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:13px; line-height:1.55; color:#3a352d; background:#F3EFE6; border-radius:8px; padding:12px 14px; margin-bottom:18px;">{{ selected.note }}</div>
+        </sc-if>
+
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#8A857A; margin-bottom:8px;">OWNERSHIP · RACI</div>
+        <div style="border:1px solid #E4DDCE; border-radius:8px; overflow:hidden; margin-bottom:18px;">
+          <sc-for list="{{ selected.raci }}" as="r" hint-placeholder-count="4">
+            <div style="display:flex; justify-content:space-between; gap:12px; padding:9px 13px; border-bottom:1px solid #EDE7DA; font-size:12.5px;">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:#8A857A; letter-spacing:0.04em;">{{ r.k }}</span>
+              <span style="text-align:right; color:#3a352d;">{{ r.v }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ selected.hasDeps }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:0.1em; color:#8A857A; margin-bottom:8px;">DEPENDS ON</div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <sc-for list="{{ selected.deps }}" as="d" hint-placeholder-count="2">
+              <div style="font-size:12.5px; color:#3a352d; display:flex; gap:8px; align-items:center;">
+                <span style="{{ d.dotStyle }}"></span>{{ d.name }}
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;sheetCsvUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://docs.google.com/spreadsheets/d/e/2PACX-1vQgKaOYExaD9ly6mw-9qzAxCDDikm_i7e9RPYcl-Z5NYevGhpK09fgVOrYWLCui0KT25MXhldsTjKN5/pub?output=csv&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Data&quot;},&quot;view&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Internal&quot;,&quot;Funder&quot;],&quot;default&quot;:&quot;Internal&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;View&quot;},&quot;criticalPathOnly&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;View&quot;},&quot;showOwners&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;View&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#2F7E77&quot;,&quot;options&quot;:[&quot;#2F7E77&quot;,&quot;#3B6E8F&quot;,&quot;#7A5CA6&quot;,&quot;#B0492B&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Style&quot;}}">
+class Component extends DCLogic {
+  state = { hidden: {}, selectedId: null, remoteLanes: null, sheetState: '', sheetMsg: '' };
+
+  data() {
+    const STATUS = {
+      live:     { label: 'Live',            c: '#4B7B57' },
+      ontrack:  { label: 'In build',        c: '#3B6E8F' },
+      atrisk:   { label: 'Parallel trial',  c: '#C1852B' },
+      blocked:  { label: 'Critical path',   c: '#B0492B' },
+      decision: { label: 'Open decision',   c: '#7A5CA6' },
+      gated:    { label: 'Follow-on',       c: '#948E80' },
+      gate:     { label: 'Phase gate',      c: '#4a453c' },
+    };
+    // months: 0 Aug26 ... 12 Aug27
+    const lanes = [
+      { id:'found', name:'Foundations & Data Contract', crit:true, owner:'Robbie Grigg + Ahmed Moorsy · Eng · Data & AI', acc:'Robbie Grigg', color:'#B0492B', items:[
+        { id:'f_contract', s:0,e:2, status:'blocked', funder:true, name:'Endstar data interface + data contract', note:'The private interface carrying Endstar data into the platform, plus the contract that fixes what it emits. Spec in scope & planning now. Critical path: every downstream component builds against it and it carries the nearest external deadline.', raci:{r:'Robbie Grigg',a:'Robbie Grigg',c:'Ahmed Moorsy · Colin Morrison',i:'KU / KUEC'} },
+        { id:'f_res', at:1, short:'Residency + DP clearance', name:'Data-protection clearance & residency confirmed', status:'gate', note:'Phase 1 gate. UAE residency and DP clearance confirmed before build locks.', raci:{r:'Marwa Elgebaly',a:'Marwa Elgebaly',c:'Ahmed Moorsy · Legal',i:'ADEK'} },
+        { id:'f_cohort', s:0,e:2, status:'ontrack', funder:true, name:'Cohort model — student · cohort · school', note:'The organising structure for delivery, assessment and reporting: a time-bound group of students in one programme at one school. Designed in planning, in build for September.' },
+        { id:'f_store', s:2,e:3, status:'ontrack', name:'In-country structured store stood up', note:'Structured, machine-readable store within the platform data framework, hosted in the UAE.', deps:['f_res'] },
+        { id:'f_sso', s:0,e:3, status:'ontrack', name:'Identity & single sign-on discovery', note:'Smooth onboarding at scale through schools’ identity providers.' },
+      ]},
+      { id:'platform', name:'Platform & Dashboards', owner:'Colin Morrison + Robbie Grigg · Product · Eng', acc:'Colin Morrison', color:'#3B6E8F', items:[
+        { id:'p_ext', s:1,e:3, status:'live', name:'Endless platform — extended for Explorers', note:'The live account & programme system Explorers is built into. Exists; being extended for cohort-based delivery.' },
+        { id:'p_tele', s:1,e:3, status:'ontrack', funder:true, name:'Endstar timing data (create/play/online)', note:'Create, play, online and out-of-school time per student, drawn from Endstar through the private interface.', deps:['f_contract'] },
+        { id:'p_dash', s:2,e:5, status:'ontrack', funder:true, name:'Cohort dashboard + composite RAG scores', note:'Configurable analytics by learner, class, school and programme, with composite red/amber/green scores. Sep milestone.', deps:['f_cohort','f_store'] },
+        { id:'p_sso', s:2,e:4, status:'ontrack', name:'Single sign-on live', deps:['f_sso'] },
+        { id:'p_real', s:6,e:11, status:'ontrack', funder:true, name:'Higher-resolution Endstar data (blocks, assets, tools)', note:'As data resolution increases: blocks placed, assets contributed, tools a student reaches for.', deps:['p_tele'] },
+      ]},
+      { id:'assess', name:'Assessment & Diagnostics', owner:'Colin Morrison + Marwa Elgebaly · Product · Learning', acc:'Colin Morrison', color:'#8A6D3B', items:[
+        { id:'a_teacher', s:2,e:5, status:'ontrack', funder:true, name:'Teacher assessment vs AI-literacy criteria', note:'Post-submission grading against the programme’s AI-literacy criteria, per student and per task, with teacher oversight and override.' },
+        { id:'a_quiz', s:2,e:5, status:'ontrack', funder:true, name:'Diagnostic quiz — auto-scored pre/post', note:'Automatically scored pre- and post-programme assessment of AI literacy.' },
+        { id:'a_agents', s:3,e:5, status:'atrisk', name:'Assessment agents — two approaches in parallel', note:'Two AI-scoring approaches trialled in parallel; the one that grades most reliably alongside teacher oversight is chosen for scale.' },
+        { id:'a_select', at:5, short:'Approach selected', name:'Assessment approach selected on evidence', status:'gate', note:'Selected in December on the evidence, so the automation chosen for scale is the one that grades most reliably.', deps:['a_agents'] },
+        { id:'a_scale', s:6,e:12, status:'ontrack', name:'AI scoring of prompts & work at scale', deps:['a_select'] },
+      ]},
+      { id:'llm', name:'Colloquial Data & LLM Reporting', owner:'Ahmed Moorsy + Colin Morrison · Data & AI · Product', acc:'Colin Morrison', color:'#2F7E77', items:[
+        { id:'l_tele', s:1,e:4, status:'ontrack', funder:true, name:'Automated telemetry — no form at all', note:'Primary capture mode. Student activity recorded directly as it happens — the highest-fidelity data the programme holds, and the fullest move away from manual data-entry forms.', deps:['f_contract'] },
+        { id:'l_nl', s:2,e:6, status:'ontrack', funder:true, name:'Natural-language capture via EndstarAI', note:'Where a person’s judgment is the source: teachers and students record observations, flags and reflections in plain language; the assistant structures them into the same schema as telemetry.', deps:['p_dash'] },
+        { id:'l_json', s:2,e:5, status:'ontrack', funder:true, name:'LLM-ready JSON store by default', note:'Structured formats such as JSON are the storage standard, not a later conversion step. Data is primed for automated analysis from the moment it is captured.', deps:['f_store'] },
+        { id:'l_sent', s:5,e:9, status:'gated', funder:true, name:'Sentiment & free-text analysis (DP-gated)', note:'Processes minors’ personal data, so gated on data-protection sign-off. Capability is built in; activation follows clearance.', deps:['f_res'] },
+        { id:'l_query', s:7,e:12, status:'ontrack', funder:true, name:'Natural-language query layer for reporting', note:'Stakeholders request status updates, performance summaries and analytical outputs in plain language — no technical configuration. Sits on top of the dashboards and follows them.', deps:['l_json','p_dash'] },
+      ]},
+      { id:'gov', name:'Data Residency & Protection', owner:'Ahmed Moorsy + Marwa Elgebaly · Data & AI · Learning', acc:'Marwa Elgebaly', color:'#3E7A55', items:[
+        { id:'g_provider', s:0,e:2, status:'decision', name:'UAE hosting — provider selection', note:'Residency is settled: all Explorers data held in the UAE under PDPL. Open decision, in scope & planning now: choosing between Core42 Sovereign Public Cloud, Microsoft Azure UAE and Oracle Cloud UAE.' },
+        { id:'g_dp', at:2, short:'DP sign-off', name:'Data-protection sign-off', status:'gate', note:'Unlocks storage of prompts / free-text content and activation of sentiment analysis.', deps:['g_provider'] },
+        { id:'g_priv', s:1,e:4, status:'ontrack', name:'Cohort-level privacy + role-based access', note:'Each cohort can be made fully private; access follows role — teacher sees their cohort, admin sees the school, programme admins see all.' },
+        { id:'g_safe', s:1,e:2, status:'live', name:'Safeguarding alerts + teacher notification', note:'Live today: flagged AI-assistant interactions raise alerts to the delivery team, with teacher notification. A launch precondition, not a scored target.' },
+        { id:'g_safedash', s:6,e:9, status:'gated', name:'In-platform safeguarding dashboard', note:'Follows as an enhancement.', deps:['g_safe'] },
+      ]},
+      { id:'curr', name:'Curriculum & Pathways', owner:'Daniel O’Keeffe · Head of Curriculum', acc:'Daniel O’Keeffe', color:'#C1852B', items:[
+        { id:'cu_align', s:0,e:3, status:'ontrack', funder:true, name:'ADEK AI Framework alignment (≈80% retained)', note:'Curriculum refined to the evolving ADEK AI Framework — scope & planning underway now, so schools get a plug-and-play implementation pathway.' },
+        { id:'cu_y910', s:1,e:3, status:'ontrack', funder:true, name:'Y9 core + Y10 advanced pathways', note:'The proven Year 1 spine (Y9) plus the new Year 10 advanced computer-science pathway — the September launch cohort.' },
+        { id:'cu_y78', s:6,e:8, status:'gated', funder:true, name:'Y7 & Y8 pathways', note:'Starts January with the second school wave — and is gated on the Mobile Endstar platform (Jan review) for device eligibility in younger year groups without guaranteed desktop/laptop access.', deps:['mb_review','cu_align'] },
+        { id:'cu_comm', s:2,e:13, status:'ontrack', funder:true, name:'Community Centre pathway (Sat sessions)', note:'Proven high-impact Year 1 model retained: ~50 learners, Saturday sessions, capstone showcase.' },
+      ]},
+      { id:'teach', name:'Teacher Enablement & Delivery', owner:'Barry — School Liaison Lead (placeholder)', acc:'Barry (placeholder)', color:'#4B7B57', items:[
+        { id:'te_o1', s:1,e:1, status:'ontrack', funder:true, name:'Teacher orientation — Aug intake', note:'Every intake enters with trained teachers; three orientations (Aug, Dec, Apr) plus bi-weekly PD.' },
+        { id:'te_mvp', s:2,e:5, status:'ontrack', funder:true, name:'MVP delivery — Sep cohort live', note:'September milestone: automated pipeline replaces spreadsheets for the September cohort.' },
+        { id:'te_o2', s:5,e:5, status:'ontrack', funder:true, name:'Teacher orientation — Dec intake' },
+        { id:'te_scale', s:6,e:8, status:'ontrack', funder:true, name:'Scale delivery — remaining schools, Y7/8' },
+        { id:'te_o3', s:9,e:9, status:'ontrack', funder:true, name:'Teacher orientation — Apr intake' },
+        { id:'te_full', s:9,e:13, status:'ontrack', funder:true, name:'Full cohort ~1,600 across 15 schools + showcase', deps:['a_scale','l_query'] },
+      ]},
+      { id:'mobile', name:'Mobile Endstar (Gated)', owner:'Colin Morrison + Robbie Grigg · Product · Eng', acc:'Colin Morrison', color:'#948E80', items:[
+        { id:'mb_build', s:1,e:5, status:'ontrack', name:'Mobile Endstar build', note:'Endstar currently requires desktop/laptop hardware; the mobile build widens the eligible device base for younger year groups.' },
+        { id:'mb_review', at:6, short:'Mobile review', name:'Mobile Endstar review', status:'gate', note:'January review. If it meets the readiness standard it widens Y7/Y8 device eligibility — unblocking the January Y7/8 pathway launch — and opens the Years 4–6 evaluation. No Year 2 success measure depends on it.' },
+        { id:'mb_eval', s:6,e:9, status:'gated', name:'Years 4–6 evaluation phase (if gate passes)', deps:['mb_review'] },
+      ]},
+      { id:'comm', name:'Commercial & Funder', owner:'Sam DaSilva · Corp Dev + Endless Access', acc:'Stephanie Holden', color:'#7A5CA6', items:[
+        { id:'c_memo', s:0,e:0, status:'atrisk', name:'Investment-memo package for KU Board', note:'Financials, valuation & business case for the additional investment. Due now during scope & planning. Covered separately from this roadmap.', raci:{r:'Sam DaSilva',a:'Stephanie Holden',c:'Endless Access',i:'KUEC · ADEK'} },
+        { id:'c_ku', s:2,e:7, status:'ontrack', name:'KU / KUEC support engagement (5 areas)', note:'Infrastructure, governance, technical review, research partnership, engineering capacity.' },
+        { id:'c_y3', s:10,e:12, status:'gated', name:'Year 3 commitment conversation', note:'Informed by platform-reported evidence once automation carries the full cohort.', deps:['te_full'] },
+      ]},
+    ];
+    return { STATUS, lanes };
+  }
+
+  toggleTeam(id) { this.setState(s => ({ hidden: { ...s.hidden, [id]: !s.hidden[id] } })); }
+  select(id) { this.setState(s => ({ selectedId: s.selectedId === id ? null : id })); }
+
+  componentDidMount() { this.loadSheet(); }
+  componentDidUpdate(prevProps) {
+    if ((prevProps.sheetCsvUrl || '') !== (this.props.sheetCsvUrl || '')) this.loadSheet();
+  }
+  sheetUrl() {
+    const p = (this.props.sheetCsvUrl || '').trim();
+    if (p) return p;
+    try { const q = new URLSearchParams(location.search).get('sheet'); if (q) return q.trim(); } catch (e) {}
+    if (typeof window !== 'undefined' && window.ROADMAP_SHEET_URL) return String(window.ROADMAP_SHEET_URL).trim();
+    return '';
+  }
+  loadSheet() {
+    const url = this.sheetUrl();
+    if (!url) { this.setState({ remoteLanes: null, sheetState: 'builtin', sheetMsg: '' }); return; }
+    this.setState({ sheetState: 'loading' });
+    fetch(url)
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(txt => {
+        const lanes = this.buildRemoteLanes(txt);
+        if (!lanes.length) throw new Error('no rows found — check headers');
+        const count = lanes.reduce((n, l) => n + l.items.length, 0);
+        this.setState({ remoteLanes: lanes, sheetState: 'ok', sheetMsg: lanes.length + ' lanes · ' + count + ' items' });
+      })
+      .catch(e => { this.setState({ remoteLanes: null, sheetState: 'error', sheetMsg: String(e.message || e) }); });
+  }
+  parseCSV(text) {
+    text = text.replace(/^\/\*[^]*?\*\/\s*/, '').replace(/\r/g, '');
+    const rows = []; let row = [], field = '', q = false;
+    for (let i = 0; i < text.length; i++) { const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; } else field += c; }
+      else { if (c === '"') q = true; else if (c === ',') { row.push(field); field = ''; }
+        else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; } else field += c; } }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(r => r.some(x => (x || '').trim() !== ''));
+  }
+  monthIndex(str) {
+    if (str == null) return null;
+    const s = String(str).toLowerCase().trim(); if (!s) return null;
+    const m = s.match(/(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*'?\s*(\d{2,4})?/);
+    if (!m) return null;
+    const names = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+    const mn = names.indexOf(m[1]);
+    let yr = m[2] ? parseInt(m[2], 10) : (mn >= 6 ? 2026 : 2027);
+    if (yr < 100) yr += 2000;
+    const idx = (yr - 2026) * 12 + mn - 6;
+    return Math.max(0, Math.min(13, idx));
+  }
+  buildRemoteLanes(text) {
+    const rows = this.parseCSV(text);
+    if (rows.length < 2) return [];
+    const head = rows[0].map(h => h.trim().toLowerCase());
+    const col = (names) => { for (const n of names) { const i = head.indexOf(n); if (i >= 0) return i; } return -1; };
+    const ci = {
+      lane: col(['lane','workstream']), owner: col(['owner']), acc: col(['accountable']),
+      color: col(['color','colour']), item: col(['item','name','task']), type: col(['type']),
+      start: col(['start','from','month']), end: col(['end','to']), status: col(['status']),
+      funder: col(['funder','funder view','funder-visible']), deps: col(['dependson','depends on','depends','dependencies']),
+      note: col(['note','notes','detail']), short: col(['short','label']),
+    };
+    const statusMap = { 'live':'live','in build':'ontrack','on track':'ontrack','ontrack':'ontrack','building':'ontrack',
+      'parallel trial':'atrisk','at risk':'atrisk','atrisk':'atrisk','trial':'atrisk',
+      'critical path':'blocked','blocked':'blocked','critical':'blocked','open decision':'decision','decision':'decision',
+      'follow-on':'gated','follow on':'gated','gated':'gated','phase gate':'gate','gate':'gate','milestone':'gate' };
+    const palette = ['#B0492B','#3B6E8F','#8A6D3B','#2F7E77','#3E7A55','#C1852B','#4B7B57','#948E80','#7A5CA6'];
+    const get = (r, i) => i >= 0 ? (r[i] || '').trim() : '';
+    const laneOrder = [], laneMap = {}, items = []; let rc = 0;
+    for (let ri = 1; ri < rows.length; ri++) {
+      const r = rows[ri];
+      const laneName = get(r, ci.lane), itemName = get(r, ci.item);
+      if (!laneName || !itemName) continue;
+      if (!laneMap[laneName]) { laneMap[laneName] = { id: 'lane' + laneOrder.length, name: laneName, owner: '', acc: '', color: '', items: [] }; laneOrder.push(laneName); }
+      const L = laneMap[laneName];
+      if (!L.owner && get(r, ci.owner)) L.owner = get(r, ci.owner);
+      if (!L.acc && get(r, ci.acc)) L.acc = get(r, ci.acc);
+      if (!L.color && get(r, ci.color)) L.color = get(r, ci.color);
+      const typeRaw = get(r, ci.type).toLowerCase(), statusRaw = get(r, ci.status).toLowerCase();
+      const status = statusMap[statusRaw] || 'ontrack';
+      const isGate = typeRaw.indexOf('gate') >= 0 || typeRaw.indexOf('milestone') >= 0 || status === 'gate';
+      const f = get(r, ci.funder).toLowerCase();
+      const it = { id: 'it' + (rc++), name: itemName, note: get(r, ci.note) || undefined,
+        funder: ['y','yes','true','1'].indexOf(f) >= 0, _deps: get(r, ci.deps) };
+      if (isGate) { it.at = this.monthIndex(get(r, ci.start)); if (it.at == null) it.at = 0; it.status = 'gate';
+        it.short = get(r, ci.short) || (itemName.length > 18 ? itemName.slice(0, 16) + '…' : itemName); }
+      else { it.s = this.monthIndex(get(r, ci.start)); if (it.s == null) it.s = 0;
+        const en = this.monthIndex(get(r, ci.end)); it.e = en == null ? it.s : en; it.status = status; }
+      items.push(it); L.items.push(it);
+    }
+    const byName = {}; items.forEach(it => { byName[it.name.trim().toLowerCase()] = it.id; });
+    items.forEach(it => { if (it._deps) it.deps = it._deps.split(',').map(s => byName[s.trim().toLowerCase()]).filter(Boolean); delete it._deps; });
+    return laneOrder.map((nm, idx) => { const L = laneMap[nm];
+      return { id: L.id, name: L.name, owner: L.owner || '—', acc: L.acc || L.owner || '—',
+        color: L.color || palette[idx % palette.length],
+        crit: L.items.some(x => x.status === 'blocked' || x.status === 'decision'), items: L.items };
+    });
+  }
+
+  renderVals() {
+    const N = 14;
+    const accent = this.props.accent ?? '#2F7E77';
+    const internal = (this.props.view ?? 'Internal') !== 'Funder';
+    const showOwners = this.props.showOwners ?? true;
+    const critOnly = this.props.criticalPathOnly ?? false;
+    const CRIT = { blocked:1, decision:1, gate:1, atrisk:1 };
+    const built = this.data();
+    const STATUS = built.STATUS;
+    const lanes = this.state.remoteLanes || built.lanes;
+    const ds = this.state.sheetState;
+    const dsColor = ds === 'ok' ? '#3E7A55' : ds === 'error' ? '#B0492B' : '#8A857A';
+    const dataSourceLabel = ds === 'ok' ? ('● Live from Google Sheets · ' + (this.state.sheetMsg || ''))
+      : ds === 'loading' ? '● Loading sheet…'
+      : ds === 'error' ? ('● Sheet error — using built-in (' + (this.state.sheetMsg || '') + ')')
+      : '● Built-in data · connect a sheet in Tweaks';
+    const dataSourceStyle = { fontFamily:"'IBM Plex Mono',monospace", fontSize:'10px', color:dsColor, marginTop:'4px' };
+
+    const mShort = ["Jul ’26","Aug","Sep","Oct","Nov","Dec","Jan ’27","Feb","Mar","Apr","May","Jun","Jul ’27","Aug ’27"];
+    const mFull  = ["Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026","Jan 2027","Feb 2027","Mar 2027","Apr 2027","May 2027","Jun 2027","Jul 2027","Aug 2027"];
+    const pctL = (i) => (i / N * 100) + '%';
+    const pctW = (a,b) => ((b - a + 1) / N * 100) + '%';
+
+    const allItems = {};
+    lanes.forEach(l => l.items.forEach(it => { allItems[it.id] = { ...it, lane: l }; }));
+
+    const sel = this.state.selectedId;
+    const selItem = sel ? allItems[sel] : null;
+    const depSet = {};
+    if (selItem) { (selItem.deps || []).forEach(d => depSet[d] = 1); }
+
+    const months = mShort.map(l => ({ label: l }));
+    const phases = [
+      { a:0,b:0, label:'SCOPE & PLAN', sub:'Jul ’26', bg:'#EAE3D5', fg:'#6B655B' },
+      { a:1,b:1, label:'PHASE 1 · FOUNDATIONS', sub:'Aug ’26', bg:'#F2E1DB', fg:'#8a3f28' },
+      { a:2,b:5, label:'PHASE 2 · MVP', sub:'Sep–Dec ’26', bg:'#DCE7EF', fg:'#2f5a75' },
+      { a:6,b:13,label:'PHASE 3 · SCALE', sub:'Jan–Aug ’27 · full cohort ~1,600', bg:'#DCEBDF', fg:'#3a6349' },
+    ].map(p => ({ label:p.label, sub:p.sub, style:{ position:'absolute', top:0, bottom:0, left:pctL(p.a), width:pctW(p.a,p.b), background:p.bg, color:p.fg, borderRadius:'6px', display:'flex', alignItems:'center', padding:'0 10px', overflow:'hidden' } }));
+
+    const TRACK = 34, BARH = 25;
+    const visLanes = lanes.map(l => {
+      let items = l.items;
+      if (critOnly) items = items.filter(it => CRIT[it.status]);
+      return { ...l, items };
+    }).filter(l => !this.state.hidden[l.id] && l.items.length);
+
+    const buildItem = (it, idx) => {
+      const meta = STATUS[it.status];
+      const top = 6 + idx * TRACK;
+      const isSel = sel === it.id;
+      const isDep = !!depSet[it.id];
+      const dim = sel && !isSel && !isDep ? 0.32 : 1;
+      const base = { id: it.id, name: it.name, short: it.short, statusLabel: meta.label, onClick: () => this.select(it.id) };
+      if (it.at != null) {
+        base.isGate = true; base.isBar = false;
+        base.box = { position:'absolute', top:top+'px', left:pctL(it.at), height:BARH+'px', display:'flex', alignItems:'center', gap:'7px', cursor:'pointer', transform:'translateX(-6px)', opacity:dim, padding:'2px 4px', borderRadius:'5px', boxShadow: isSel ? '0 0 0 2px '+accent : 'none' };
+        base.diamondStyle = { width:'12px', height:'12px', background: meta.c, transform:'rotate(45deg)', borderRadius:'2px', flex:'0 0 auto', boxShadow: isDep ? '0 0 0 2px '+accent : 'none' };
+      } else {
+        base.isBar = true; base.isGate = false;
+        base.box = { position:'absolute', top:top+'px', left:pctL(it.s), width:pctW(it.s,it.e), height:BARH+'px', background:'#FFFFFF', border:'1px solid #E2DBCC', borderLeft:'4px solid '+meta.c, borderRadius:'6px', padding:'0 9px', display:'flex', alignItems:'center', gap:'7px', cursor:'pointer', fontSize:'11.5px', color:'#23201B', opacity:dim, boxShadow: isSel ? '0 0 0 2px '+accent : (isDep ? '0 0 0 2px '+accent : '0 1px 2px rgba(0,0,0,0.04)') };
+        base.dotStyle = { width:'7px', height:'7px', borderRadius:'50%', background:meta.c, flex:'0 0 auto' };
+      }
+      return base;
+    };
+
+    const outLanes = visLanes.map(l => {
+      const h = l.items.length * TRACK + 12;
+      return {
+        id:l.id, name:l.name, owner:l.owner, isCrit: !!l.crit,
+        dotStyle:{ width:'10px', height:'10px', borderRadius:'3px', background:l.color, flex:'0 0 auto' },
+        rowStyle:{ display:'grid', gridTemplateColumns:'262px 1fr', borderBottom:'1px solid #EDE7DA', minHeight:h+'px' },
+        plotStyle:{ position:'relative', height:h+'px', backgroundImage:'linear-gradient(to right, #EDE7DA 0 1px, transparent 1px)', backgroundSize:'calc(100%/14) 100%' },
+        items: l.items.map((it,i) => buildItem(it,i)),
+      };
+    });
+
+    const teamChips = lanes.map(l => {
+      const on = !this.state.hidden[l.id];
+      return {
+        name:l.name, onClick:() => this.toggleTeam(l.id),
+        dotStyle:{ width:'8px', height:'8px', borderRadius:'3px', background: on ? l.color : '#C7C0B2', flex:'0 0 auto' },
+        style:{ display:'inline-flex', alignItems:'center', gap:'7px', border:'1px solid '+(on?'#CFC6B5':'#E2DBCC'), background: on ? '#FFFFFF' : '#F0ECE3', color: on ? '#23201B' : '#A19A8C', borderRadius:'20px', padding:'5px 11px', fontSize:'11px', fontFamily:"'IBM Plex Sans',sans-serif", cursor:'pointer', fontWeight:500 },
+      };
+    });
+
+    const statusLegend = ['live','ontrack','atrisk','blocked','decision','gate'].map(k => ({
+      label: STATUS[k].label, dotStyle:{ width:'9px', height:'9px', borderRadius:'50%', background:STATUS[k].c, flex:'0 0 auto' }
+    }));
+
+    // banner
+    const banner = internal
+      ? { kicker:'▲ COORDINATION NOTE · INTERNAL', accent:'#B0492B',
+          body:'The US-vs-UAE hosting debate is closed: V2 commits to UAE-only residency as a PDPL requirement. What’s still open is narrower — the in-country provider (Core42 / Azure UAE / Oracle) and data-protection sign-off, which gates prompt storage and sentiment analysis. The single hard dependency for everyone is the Endstar data contract (Robbie · Ahmed) landing by Aug.',
+          style:{ background:'#FBF1EC', border:'1px solid #EAC9BC', borderLeft:'4px solid #B0492B', borderRadius:'10px', padding:'13px 16px', marginBottom:'18px' } }
+      : { kicker:'PREPARED FOR KHALIFA UNIVERSITY REVIEW', accent:'#3E7A55',
+          body:'This roadmap sets out the platform and software layer that scales Explorers from a pilot run largely by hand to a system serving ~1,600 students. It covers the automated data-collection architecture, delivery milestones, and where Khalifa University and KUEC can support delivery.',
+          style:{ background:'#EEF4EF', border:'1px solid #CFE0D4', borderLeft:'4px solid #3E7A55', borderRadius:'10px', padding:'13px 16px', marginBottom:'18px' } };
+
+    // drawer
+    let selected = { statusPill:{}, raci:[], deps:[] }, hasSelection = false;
+    if (selItem) {
+      hasSelection = true;
+      const meta = STATUS[selItem.status];
+      const isGate = selItem.at != null;
+      const dateLabel = isGate ? mFull[selItem.at] : (mFull[selItem.s].split(' ')[0] + ' – ' + mFull[selItem.e]);
+      const phaseFor = (i) => i===0 ? 'Scope & Planning' : (i===1 ? 'Phase 1 · Foundations' : (i<=5 ? 'Phase 2 · MVP' : 'Phase 3 · Scale'));
+      const phase = phaseFor(isGate ? selItem.at : selItem.s);
+      const showNote = !!selItem.note;
+      const raci = [];
+      const r = (selItem.raci && selItem.raci.r) || selItem.lane.owner;
+      const a = (selItem.raci && selItem.raci.a) || selItem.lane.acc;
+      raci.push({ k:'RESPONSIBLE', v:r });
+      raci.push({ k:'ACCOUNTABLE', v:a });
+      if (selItem.raci && selItem.raci.c) raci.push({ k:'CONSULTED', v:selItem.raci.c });
+      if (selItem.raci && selItem.raci.i) raci.push({ k:'INFORMED', v:selItem.raci.i });
+      const deps = (selItem.deps || []).map(id => {
+        const d = allItems[id];
+        return { name: d ? d.name : id, dotStyle:{ width:'8px', height:'8px', borderRadius:'50%', background: d ? STATUS[d.status].c : '#948E80', flex:'0 0 auto' } };
+      });
+      selected = {
+        name:selItem.name, laneName:selItem.lane.name, statusLabel:meta.label, dateLabel, phase,
+        hasNote: showNote, note: selItem.note,
+        statusPill:{ display:'inline-block', background:meta.c, color:'#fff', fontFamily:"'IBM Plex Mono',monospace", fontSize:'10px', letterSpacing:'0.08em', padding:'4px 10px', borderRadius:'20px' },
+        raci, hasDeps: deps.length>0, deps,
+      };
+    }
+
+    const kg = (name,when,note,owner,color) => ({ name, when, note, owner, color });
+    const keyGates = [
+      kg('Foundations gate','◆ P1 · by Aug 2026','Residency cleared and the Endstar data contract agreed. The build cannot lock until both land.','Marwa · Robbie · Ahmed','#B0492B'),
+      kg('MVP gate','P2 · by Sep–Dec 2026','Dashboard consuming live Endstar data for the September cohort; automated pipeline replaces spreadsheets.','Colin Morrison + Robbie Grigg','#3B6E8F'),
+      kg('Assessment selected','GATE · Dec 2026','Two AI-scoring approaches trialled in parallel; the more reliable one is chosen for scale on the evidence.','Colin Morrison + Marwa Elgebaly','#C1852B'),
+      kg('Scale gate','P3 · by Aug 2027','Automation carrying the full cohort of ~1,600 across 15 schools, with NL query live.','Colin · Robbie · Ahmed','#3E7A55'),
+    ];
+
+    const critDeps = ['Cohort dashboard','Automated telemetry','LLM-ready JSON store','Assessment scores','NL query & reporting'].map(t => ({ t }));
+
+    const providers = [
+      { name:'Core42 Sovereign Public Cloud', note:'UAE sovereign cloud; strong PDPL / residency alignment.' },
+      { name:'Microsoft Azure UAE', note:'UAE-region datacentres; broad managed-service surface.' },
+      { name:'Oracle Cloud UAE', note:'In-country region; enterprise data & compliance tooling.' },
+    ];
+    const hostingSub = 'A requirement of the programme, not a design option — the data concerns minors under the UAE Personal Data Protection Law. Privacy is enforced at cohort level, so each school’s work is siloed.';
+
+    const funderAsks = [
+      { tag:'REQUIREMENT 1', name:'Colloquial data-collection interface', body:'Core performance metrics have no form at all — telemetry is captured automatically as students work. Where a person’s judgment is the source, a conversational EndstarAI interface replaces survey forms and structures free text into the same schema.', status:'Telemetry in build · NL capture Phase 2' },
+      { tag:'REQUIREMENT 2', name:'LLM-friendly formats', body:'All captured data — telemetry, scores and natural-language input — lands as structured JSON by default, not a later conversion. Timestamped and tied to stable identity, it is primed for automated analysis, sentiment extraction and longitudinal tracking.', status:'JSON store by default · sentiment DP-gated' },
+      { tag:'REQUIREMENT 3', name:'Colloquial export & reporting', body:'A natural-language query layer sits on the structured store. Stakeholders ask in plain words for a school’s status, a cohort’s progress this term or a specific breakdown; the system interprets, queries and returns the summary — no technical configuration.', status:'Follows dashboards · Phase 3' },
+    ];
+
+    const measures = [
+      { tag:'CAPTURED BY TELEMETRY', name:'Usage', accent:'#3B6E8F', body:'How students use AI and the platform — present, active, creating. Feeds the engagement view.', cardStyle:{ border:'1px solid #DED7C8', borderTop:'3px solid #3B6E8F', borderRadius:'11px', background:'#FBF9F4', padding:'16px 17px' } },
+      { tag:'ASSESSED OUTCOME', name:'Proficiency', accent:'#3E7A55', body:'AI-literacy capability across four areas, reported approaching / meeting / exceeding — from teacher assessment and the diagnostic quiz. The measure that matters most for impact.', cardStyle:{ border:'1px solid #DED7C8', borderTop:'3px solid #3E7A55', borderRadius:'11px', background:'#FBF9F4', padding:'16px 17px' } },
+      { tag:'ROLLED-UP STATUS', name:'Composite RAG', accent:'#C1852B', body:'A red/amber/green status per learner, cohort and school combining engagement, proficiency and wellbeing. A single failing dimension caps the overall status — it cannot be hidden by a strong average.', cardStyle:{ border:'1px solid #DED7C8', borderTop:'3px solid #C1852B', borderRadius:'11px', background:'#FBF9F4', padding:'16px 17px' } },
+    ];
+
+    const kuSupport = [
+      { n:'1', name:'In-country infrastructure', body:'Access and introductions for UAE-resident hosting and compute through KU’s infrastructure partners.' },
+      { n:'2', name:'Data governance', body:'Advice on PDPL-compliant handling of minors’ data, including how identity is shown to teachers within residency rules.' },
+      { n:'3', name:'Technical review & validation', body:'Independent review of platform architecture, infrastructure and cost as validation of the build.' },
+      { n:'4', name:'Research partnership', body:'Joint validation of the AI-literacy measurement model and assessment automation, strengthening the evidence base.' },
+      { n:'5', name:'Engineering capacity', body:'KU-funded engineering and intern capacity, ring-fenced to defined workstreams.' },
+    ];
+
+    return {
+      internal, showOwners, accent,
+      viewLabel: internal ? 'Internal working view' : 'Funder-ready view',
+      viewBadgeStyle:{ display:'inline-block', fontFamily:"'IBM Plex Mono',monospace", fontSize:'11px', fontWeight:600, letterSpacing:'0.04em', padding:'5px 12px', borderRadius:'6px', background: internal ? '#23201B' : accent, color:'#fff' },
+      bannerKicker: banner.kicker, bannerBody: banner.body, bannerAccent: banner.accent, bannerStyle: banner.style,
+      dataSourceLabel, dataSourceStyle,
+      months, phases, lanes: outLanes, teamChips, statusLegend,
+      hasSelection, selected, closeDrawer: () => this.setState({ selectedId: null }),
+      keyGates, critDeps, providers, hostingSub, funderAsks, measures, kuSupport,
+    };
+  }
+}
+</script>
+</body>
+</html>
